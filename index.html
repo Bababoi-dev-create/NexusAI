@@ -29,9 +29,6 @@
     </script>
 
     <style>
-        /* =====================================================================
-           PROTON MAIL INSPIRED THEME VARIABLES
-           ===================================================================== */
         :root, [data-theme="proton-purple"] {
             --bg-main: #16141c;
             --bg-sidebar: #1b1824;
@@ -66,23 +63,6 @@
             --code-bg: #eef0f5;
         }
 
-        [data-theme="classic-slate"] {
-            --bg-main: #f1f5f9;
-            --bg-sidebar: #ffffff;
-            --bg-card: #ffffff;
-            --bg-input: #e2e8f0;
-            --bg-hover: #cbd5e1;
-            --border-color: #cbd5e1;
-            --text-primary: #0f172a;
-            --text-secondary: #334155;
-            --text-muted: #64748b;
-            --accent: #0284c7;
-            --accent-hover: #0369a1;
-            --accent-soft: rgba(2, 132, 199, 0.12);
-            --accent-text: #0284c7;
-            --code-bg: #e2e8f0;
-        }
-
         [data-theme="carbon"] {
             --bg-main: #18181b;
             --bg-sidebar: #121215;
@@ -98,40 +78,6 @@
             --accent-soft: rgba(59, 130, 246, 0.15);
             --accent-text: #60a5fa;
             --code-bg: #27272d;
-        }
-
-        [data-theme="forest-emerald"] {
-            --bg-main: #091512;
-            --bg-sidebar: #06100d;
-            --bg-card: #0f211c;
-            --bg-input: #07120f;
-            --bg-hover: #163029;
-            --border-color: #1f4238;
-            --text-primary: #ecfdf5;
-            --text-secondary: #a7f3d0;
-            --text-muted: #6ee7b7;
-            --accent: #10b981;
-            --accent-hover: #059669;
-            --accent-soft: rgba(16, 185, 129, 0.16);
-            --accent-text: #34d399;
-            --code-bg: #132a24;
-        }
-
-        [data-theme="monokai"] {
-            --bg-main: #272822;
-            --bg-sidebar: #1e1f1c;
-            --bg-card: #2f3029;
-            --bg-input: #20211c;
-            --bg-hover: #3b3c34;
-            --border-color: #46473e;
-            --text-primary: #f8f8f2;
-            --text-secondary: #cfcfc2;
-            --text-muted: #8f908a;
-            --accent: #f92672;
-            --accent-hover: #e01b62;
-            --accent-soft: rgba(249, 38, 114, 0.16);
-            --accent-text: #ff669d;
-            --code-bg: #383931;
         }
 
         body {
@@ -179,39 +125,6 @@
             line-height: 1.7;
             color: var(--text-secondary);
         }
-        .prose-ai ul, .prose-ai ol {
-            margin-left: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--text-secondary);
-        }
-        .prose-ai ul { list-style-type: disc; }
-        .prose-ai ol { list-style-type: decimal; }
-        .prose-ai li { margin-bottom: 0.35rem; }
-        .prose-ai strong { color: var(--text-primary); font-weight: 600; }
-        .prose-ai code {
-            font-family: 'JetBrains Mono', monospace;
-            background: var(--code-bg);
-            padding: 0.15rem 0.35rem;
-            border-radius: 0.375rem;
-            font-size: 0.85rem;
-            color: var(--accent-text);
-        }
-        .prose-ai pre {
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            padding: 1rem;
-            border-radius: 0.75rem;
-            overflow-x: auto;
-            margin-bottom: 1rem;
-        }
-        .prose-ai pre code { background: transparent; padding: 0; color: var(--text-primary); }
-        .prose-ai blockquote {
-            border-left: 3px solid var(--accent);
-            padding-left: 0.9rem;
-            font-style: italic;
-            color: var(--text-muted);
-            margin: 0.75rem 0;
-        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col md:flex-row antialiased">
@@ -232,7 +145,6 @@
                 <p class="text-xs text-slate-400 mt-1">Authenticate to run AI generations and tools.</p>
             </div>
 
-            <!-- AUTOMATIC SIGN IN BUTTONS -->
             <div class="space-y-3">
                 <button onclick="autoSignIn('Google User', 'google.user@gmail.com')" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 font-semibold text-sm shadow-md transition-all group">
                     <span class="flex items-center gap-3">
@@ -244,7 +156,7 @@
                         </svg>
                         <span>Sign in with Google</span>
                     </span>
-                    <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform"></i>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400"></i>
                 </button>
 
                 <button onclick="autoSignIn('Apple User', 'apple.user@icloud.com')" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-black text-white border border-white/15 hover:bg-neutral-900 font-semibold text-sm shadow-md transition-all group">
@@ -254,7 +166,7 @@
                         </svg>
                         <span>Sign in with Apple</span>
                     </span>
-                    <i data-lucide="arrow-right" class="w-4 h-4 text-neutral-500 group-hover:translate-x-0.5 transition-transform"></i>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-neutral-500"></i>
                 </button>
             </div>
 
@@ -267,9 +179,9 @@
             <form onsubmit="handleGmailSignIn(event)" class="rounded-2xl border border-white/10 bg-[#121019] p-4 space-y-3">
                 <div>
                     <label class="block text-[11px] font-semibold text-slate-300 mb-1">Gmail Address</label>
-                    <input type="email" id="auth-gmail-email" required placeholder="name@gmail.com" class="w-full rounded-xl bg-[#1c1926] border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-[#6d4aff] outline-none">
+                    <input type="email" id="auth-gmail-email" required placeholder="name@gmail.com" class="w-full rounded-xl bg-[#1c1926] border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none">
                 </div>
-                <button type="submit" class="w-full py-3 rounded-xl bg-[#6d4aff] hover:bg-[#7c5cff] text-white font-bold text-sm shadow-lg shadow-purple-600/25 flex items-center justify-center gap-2 transition-all">
+                <button type="submit" class="w-full py-3 rounded-xl bg-[#6d4aff] hover:bg-[#7c5cff] text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2">
                     <i data-lucide="log-in" class="w-4 h-4"></i>
                     <span>Sign In with Gmail</span>
                 </button>
@@ -282,7 +194,7 @@
     </div>
 
     <!-- =========================================================================
-         PRO/LITE SUBSCRIPTION & REDEEM MODAL
+         SUBSCRIPTION & REDEEM MODAL
          ========================================================================= -->
     <div id="pro-modal" class="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm hidden">
         <div class="w-full max-w-lg rounded-3xl t-card border p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
@@ -290,876 +202,150 @@
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
 
-            <!-- PLANS TAB CONTENT -->
+            <!-- PLANS TAB -->
             <div id="modal-plans-section" class="space-y-6">
                 <div class="text-center">
-                    <div class="w-12 h-12 rounded-2xl t-accent-bg mx-auto flex items-center justify-center shadow-lg mb-3">
-                        <i data-lucide="crown" class="w-6 h-6 text-white"></i>
-                    </div>
                     <h2 class="text-2xl font-extrabold t-text-primary">Upgrade Your NexusAI Studio</h2>
-                    <p class="text-xs t-text-secondary mt-1">Choose Lite or Pro for higher limits, advanced features, and zero ads.</p>
+                    <p class="text-xs t-text-secondary mt-1">Choose Lite (₹99) or Pro (₹299).</p>
                 </div>
-
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <!-- Lite Plan Card -->
                     <div class="rounded-2xl t-card border-2 border-sky-500/50 p-5 flex flex-col justify-between">
                         <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Lite Plan</span>
-                                <span class="text-lg font-mono font-extrabold t-text-primary">₹99<span class="text-xs t-text-muted">/mo</span></span>
-                            </div>
-                            <ul class="space-y-2 text-xs t-text-secondary my-4">
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-sky-400"></i><span>5 tokens per tool / day</span></li>
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-sky-400"></i><span>100% Ad-Free Experience</span></li>
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-sky-400"></i><span>Standard AI Models</span></li>
-                            </ul>
+                            <span class="text-xs font-bold text-sky-400">Lite Plan</span>
+                            <div class="text-lg font-mono font-extrabold t-text-primary my-2">₹99<span class="text-xs t-text-muted">/mo</span></div>
+                            <p class="text-xs t-text-secondary">5 tokens per tool / day & Ad-Free.</p>
                         </div>
-                        <button onclick="simulateCheckout('Lite Plan', 99)" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs shadow-md transition-all">
-                            Get Lite (₹99)
-                        </button>
+                        <button onclick="simulateCheckout('Lite Plan', 99)" class="w-full mt-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs">Get Lite</button>
                     </div>
-
-                    <!-- Pro Plan Card -->
-                    <div class="rounded-2xl t-card border-2 border-[#6d4aff] p-5 flex flex-col justify-between relative overflow-hidden">
-                        <div class="absolute -top-3 -right-3 bg-[#6d4aff] text-white text-[9px] font-bold px-3 py-1 rounded-bl-xl uppercase">Best Value</div>
+                    <div class="rounded-2xl t-card border-2 border-[#6d4aff] p-5 flex flex-col justify-between">
                         <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="text-xs font-bold uppercase tracking-wider t-accent-text">Pro Plan</span>
-                                <span class="text-lg font-mono font-extrabold t-text-primary">₹299<span class="text-xs t-text-muted">/mo</span></span>
-                            </div>
-                            <ul class="space-y-2 text-xs t-text-secondary my-4">
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 t-accent-text"></i><span>Unlimited (∞) tokens</span></li>
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 t-accent-text"></i><span>100% Ad-Free Experience</span></li>
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 t-accent-text"></i><span>Priority AI Processing</span></li>
-                            </ul>
+                            <span class="text-xs font-bold t-accent-text">Pro Plan</span>
+                            <div class="text-lg font-mono font-extrabold t-text-primary my-2">₹299<span class="text-xs t-text-muted">/mo</span></div>
+                            <p class="text-xs t-text-secondary">Unlimited tokens & Ad-Free.</p>
                         </div>
-                        <button onclick="simulateCheckout('Pro Plan', 299)" class="w-full py-2.5 rounded-xl t-accent-bg font-bold text-xs shadow-md transition-all">
-                            Get Pro (₹299)
-                        </button>
+                        <button onclick="simulateCheckout('Pro Plan', 299)" class="w-full mt-4 py-2.5 rounded-xl t-accent-bg font-bold text-xs">Get Pro</button>
                     </div>
                 </div>
-
-                <div class="border-t t-border pt-4 text-center">
-                    <p class="text-xs t-text-muted mb-2">Have a secret access code?</p>
-                    <button onclick="switchModalTab('redeem')" class="text-xs font-bold t-accent-text hover:underline">
-                        Enter Redeem Code &rarr;
-                    </button>
+                <div class="text-center pt-2">
+                    <button onclick="switchModalTab('redeem')" class="text-xs font-bold t-accent-text hover:underline">Enter Redeem Code &rarr;</button>
                 </div>
             </div>
 
-            <!-- REDEEM TAB CONTENT -->
+            <!-- REDEEM TAB -->
             <div id="modal-redeem-section" class="space-y-6 hidden">
                 <div class="text-center">
-                    <div class="w-12 h-12 rounded-2xl t-accent-bg mx-auto flex items-center justify-center shadow-lg mb-3">
-                        <i data-lucide="ticket" class="w-6 h-6 text-white"></i>
-                    </div>
                     <h2 class="text-2xl font-extrabold t-text-primary">Redeem Access Code</h2>
-                    <p class="text-xs t-text-secondary mt-1">Enter your secret Lite or Pro access code below.</p>
+                    <p class="text-xs t-text-secondary mt-1">Enter code `LiteVIP` or `ProDev` below.</p>
                 </div>
-
                 <div class="space-y-3">
-                    <div>
-                        <label class="block text-xs font-semibold t-text-secondary mb-1">Secret Access Code</label>
-                        <input type="text" id="redeem-code-input" placeholder="Enter code..." class="w-full rounded-xl t-input border px-4 py-3 text-sm outline-none">
-                    </div>
-                    <button onclick="processRedeemCode()" class="w-full py-3 rounded-xl t-accent-bg font-bold text-sm shadow-md transition-all">
-                        Activate Code
-                    </button>
+                    <input type="text" id="redeem-code-input" placeholder="Enter access code..." class="w-full rounded-xl t-input border px-4 py-3 text-sm outline-none">
+                    <button onclick="processRedeemCode()" class="w-full py-3 rounded-xl t-accent-bg font-bold text-sm">Activate Code</button>
                 </div>
-
-                <div class="border-t t-border pt-4 text-center">
-                    <button onclick="switchModalTab('plans')" class="text-xs font-bold t-text-secondary hover:t-text-primary">
-                        &larr; Back to Subscription Plans
-                    </button>
+                <div class="text-center">
+                    <button onclick="switchModalTab('plans')" class="text-xs font-bold t-text-secondary hover:underline">&larr; Back to Plans</button>
                 </div>
             </div>
 
-            <!-- CHECKOUT PREVIEW MODAL -->
+            <!-- CHECKOUT PREVIEW -->
             <div id="modal-checkout-preview" class="space-y-6 hidden">
                 <div class="text-center">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center shadow-lg mb-3">
-                        <i data-lucide="receipt" class="w-6 h-6"></i>
-                    </div>
                     <h2 class="text-2xl font-extrabold t-text-primary">Transaction Preview</h2>
-                    <p class="text-xs t-text-secondary mt-1">Rupee Checkout Simulation (Payments inactive)</p>
+                    <p id="preview-plan-name" class="text-sm font-bold t-accent-text mt-1">Plan</p>
                 </div>
-
-                <div class="rounded-2xl t-input border p-4 space-y-3">
-                    <div class="flex justify-between text-sm">
-                        <span class="t-text-secondary">Selected Plan:</span>
-                        <span id="preview-plan-name" class="font-bold t-text-primary">Pro Plan</span>
-                    </div>
-                    <div class="flex justify-between text-sm">
-                        <span class="t-text-secondary">Billing Cycle:</span>
-                        <span class="font-bold t-text-primary">Monthly Subscription</span>
-                    </div>
-                    <div class="border-t t-border pt-3 flex justify-between text-base font-extrabold">
-                        <span class="t-text-primary">Total Amount:</span>
-                        <span id="preview-plan-price" class="t-accent-text">₹299</span>
-                    </div>
+                <div class="rounded-2xl t-input border p-4 text-center">
+                    <span id="preview-plan-price" class="text-2xl font-extrabold t-text-primary">₹0</span>
                 </div>
-
-                <p class="text-[11px] text-amber-400 bg-amber-500/10 border border-amber-500/20 p-3 rounded-xl text-center">
-                    Note: Online payment gateway is currently in preview mode. Use the secret redeem code option if you have an access pass!
-                </p>
-
                 <div class="flex gap-3">
-                    <button onclick="closeProModal()" class="w-1/2 py-2.5 rounded-xl border t-border t-hover text-xs font-semibold">
-                        Cancel
-                    </button>
-                    <button onclick="alert('Payment gateway simulated successfully! (Demo mode)'); closeProModal();" class="w-1/2 py-2.5 rounded-xl t-accent-bg text-xs font-semibold shadow-md">
-                        Confirm Simulation
-                    </button>
+                    <button onclick="closeProModal()" class="w-1/2 py-2.5 rounded-xl border t-border text-xs font-semibold">Cancel</button>
+                    <button onclick="alert('Simulation successful!'); closeProModal();" class="w-1/2 py-2.5 rounded-xl t-accent-bg text-xs font-semibold">Confirm</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Mobile Sidebar Overlay -->
-    <div id="mobile-overlay" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden md:hidden"></div>
-
-    <!-- =========================================================================
-         SIDEBAR NAVIGATION
-         ========================================================================= -->
-    <aside id="sidebar" class="t-sidebar fixed md:sticky top-0 left-0 z-40 h-screen w-72 border-r flex flex-col justify-between transition-transform duration-300 -translate-x-full md:translate-x-0 overflow-y-auto">
+    <!-- SIDEBAR NAVIGATION -->
+    <aside id="sidebar" class="t-sidebar fixed md:sticky top-0 left-0 z-40 h-screen w-72 border-r flex flex-col justify-between">
         <div>
             <div class="h-16 px-5 flex items-center justify-between border-b t-border">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl t-accent-bg flex items-center justify-center shadow-md">
-                        <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
-                    </div>
-                    <div>
-                        <span class="font-bold text-lg tracking-tight t-text-primary">Nexus<span class="t-accent-text">AI</span></span>
-                        <span class="block text-[10px] uppercase tracking-wider t-text-muted font-semibold">Creative Studio</span>
-                    </div>
-                </div>
-                <button onclick="toggleMobileSidebar()" class="md:hidden t-text-muted hover:t-text-primary p-1.5 rounded-lg">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
+                <span class="font-bold text-lg t-text-primary">Nexus<span class="t-accent-text">AI</span></span>
             </div>
-
             <nav class="p-4 space-y-1.5">
-                <p class="px-3 text-[11px] font-semibold uppercase tracking-wider t-text-muted mb-2">AI Studio Tools</p>
-                
-                <button onclick="switchTab('script')" id="nav-script" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all t-accent-soft border">
-                    <span class="flex items-center gap-2.5">
-                        <i data-lucide="clapperboard" class="w-4 h-4"></i>
-                        <span>AI Script Writer</span>
-                    </span>
-                    <span id="badge-token-script" class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-black/20">1</span>
+                <button onclick="switchTab('script')" id="nav-script" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium t-accent-soft border">
+                    <span class="flex items-center gap-2.5"><i data-lucide="clapperboard" class="w-4 h-4"></i><span>AI Script Writer</span></span>
                 </button>
-
-                <button onclick="switchTab('essay')" id="nav-essay" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium t-text-secondary t-hover transition-all border border-transparent">
-                    <span class="flex items-center gap-2.5">
-                        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
-                        <span>AI Essay Writer</span>
-                    </span>
-                    <span id="badge-token-essay" class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-black/20">1</span>
-                </button>
-
-                <button onclick="switchTab('checker')" id="nav-checker" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium t-text-secondary t-hover transition-all border border-transparent">
-                    <span class="flex items-center gap-2.5">
-                        <i data-lucide="scan-search" class="w-4 h-4"></i>
-                        <span>AI Essay Checker</span>
-                    </span>
-                    <span id="badge-token-checker" class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-black/20">1</span>
-                </button>
-
-                <button onclick="switchTab('image')" id="nav-image" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium t-text-secondary t-hover transition-all border border-transparent">
-                    <span class="flex items-center gap-2.5">
-                        <i data-lucide="image-plus" class="w-4 h-4"></i>
-                        <span>AI Image Studio</span>
-                    </span>
-                    <span id="badge-token-image" class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-black/20">1</span>
-                </button>
-
-                <button onclick="switchTab('assistant')" id="nav-assistant" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium t-text-secondary t-hover transition-all border border-transparent">
-                    <span class="flex items-center gap-2.5">
-                        <i data-lucide="bot" class="w-4 h-4"></i>
-                        <span>AI Omni Assistant</span>
-                    </span>
-                    <span id="badge-token-assistant" class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-black/20">1</span>
-                </button>
-
-                <button onclick="switchTab('teacher')" id="nav-teacher" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium t-text-secondary t-hover transition-all border border-transparent">
-                    <span class="flex items-center gap-2.5">
-                        <i data-lucide="school" class="w-4 h-4"></i>
-                        <span>AI Teacher Toolkit</span>
-                    </span>
-                    <span id="badge-token-teacher" class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-black/20">1</span>
+                <button onclick="switchTab('essay')" id="nav-essay" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium t-text-secondary t-hover">
+                    <span class="flex items-center gap-2.5"><i data-lucide="graduation-cap" class="w-4 h-4"></i><span>AI Essay Writer</span></span>
                 </button>
             </nav>
-
-            <div class="px-4 space-y-2 mt-1">
-                <button onclick="openProModal('redeem')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium t-text-secondary t-hover border t-border transition-all">
-                    <span class="flex items-center gap-2">
-                        <i data-lucide="ticket" class="w-3.5 h-3.5 t-accent-text"></i>
-                        <span>Redeem Access Code</span>
-                    </span>
-                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 t-text-muted"></i>
-                </button>
-            </div>
         </div>
-
-        <div class="p-4 space-y-3">
-            <div id="sidebar-plan-card" class="rounded-2xl t-card border p-4 shadow-sm">
-                <div class="flex items-center justify-between mb-1">
-                    <span id="sidebar-tier-label" class="text-xs font-bold t-text-primary">Free Plan (₹0)</span>
-                    <span id="sidebar-credits-text" class="text-xs font-mono t-accent-text font-semibold">1 / tool</span>
-                </div>
-                <p id="sidebar-plan-subtext" class="text-[10px] t-text-muted mb-3">1 token per tool</p>
-                <button id="sidebar-upgrade-btn" onclick="openProModal('plans')" class="w-full py-2.5 px-3 rounded-xl t-accent-bg text-xs font-semibold shadow-md flex items-center justify-center gap-1.5 transition-all">
-                    <i data-lucide="crown" class="w-3.5 h-3.5"></i>
-                    <span>Upgrade Plan</span>
-                </button>
-            </div>
-
-            <div class="rounded-2xl t-card border p-3 flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <div id="user-avatar-circle" class="w-8 h-8 rounded-full t-accent-bg flex items-center justify-center text-xs font-bold shrink-0">U</div>
-                    <div class="min-w-0">
-                        <p id="user-display-name" class="text-xs font-bold t-text-primary truncate">Guest User</p>
-                        <p id="user-display-email" class="text-[10px] t-text-muted truncate">Not signed in</p>
-                    </div>
-                </div>
-                <button onclick="signOutUser()" title="Sign Out" class="p-2 rounded-xl border t-border t-hover text-rose-400 hover:bg-rose-500/10 transition-colors shrink-0">
-                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-                </button>
-            </div>
+        <div class="p-4">
+            <button onclick="openProModal('plans')" class="w-full py-2.5 rounded-xl t-accent-bg text-xs font-semibold">Upgrade Plan</button>
         </div>
     </aside>
 
-    <!-- =========================================================================
-         MAIN CONTENT WORKSPACE
-         ========================================================================= -->
+    <!-- MAIN WORKSPACE -->
     <div class="flex-1 flex flex-col min-w-0">
-        
-        <header class="h-16 px-4 sm:px-8 border-b t-border t-sidebar sticky top-0 z-20 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-                <button onclick="toggleMobileSidebar()" class="md:hidden p-2 rounded-xl t-card border t-text-secondary">
-                    <i data-lucide="menu" class="w-5 h-5"></i>
-                </button>
-                <h1 id="header-title" class="text-base sm:text-lg font-bold t-text-primary truncate">AI Script Writer</h1>
-            </div>
-
-            <div class="flex items-center gap-2 sm:gap-3">
-                <button onclick="toggleQuickLightDark()" id="quick-mode-btn" title="Quick Light / Dark Mode Toggle" class="p-2 rounded-xl t-card border t-hover t-text-secondary transition-all">
-                    <i id="quick-mode-icon" data-lucide="sun" class="w-4 h-4"></i>
-                </button>
-
-                <div class="relative">
-                    <button onclick="toggleThemeMenu()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl t-card border t-hover text-xs font-medium t-text-primary transition-all">
-                        <i data-lucide="palette" class="w-3.5 h-3.5 t-accent-text"></i>
-                        <span id="current-theme-name" class="hidden sm:inline">Proton Purple</span>
-                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 t-text-muted"></i>
-                    </button>
-
-                    <div id="theme-dropdown" class="hidden absolute right-0 mt-2 w-60 rounded-2xl t-card border shadow-2xl p-2 z-50">
-                        <div class="px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider t-text-muted">Select Studio Theme</div>
-                        <button onclick="setTheme('carbon')" class="theme-option w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium t-hover t-text-primary transition-colors" data-theme-id="carbon">
-                            <span class="flex items-center gap-2.5">
-                                <span class="w-4 h-4 rounded-full border border-white/20" style="background: linear-gradient(135deg, #18181b 50%, #3b82f6 50%)"></span>
-                                <span>Carbon Dark</span>
-                            </span>
-                            <i data-lucide="check" class="w-3.5 h-3.5 t-accent-text theme-check hidden"></i>
-                        </button>
-                        <button onclick="setTheme('snow')" class="theme-option w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium t-hover t-text-primary transition-colors" data-theme-id="snow">
-                            <span class="flex items-center gap-2.5">
-                                <span class="w-4 h-4 rounded-full border border-black/15" style="background: linear-gradient(135deg, #ffffff 50%, #6d4aff 50%)"></span>
-                                <span>Snow Light</span>
-                            </span>
-                            <i data-lucide="check" class="w-3.5 h-3.5 t-accent-text theme-check hidden"></i>
-                        </button>
-                        <button onclick="setTheme('classic-slate')" class="theme-option w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium t-hover t-text-primary transition-colors" data-theme-id="classic-slate">
-                            <span class="flex items-center gap-2.5">
-                                <span class="w-4 h-4 rounded-full border border-black/15" style="background: linear-gradient(135deg, #f1f5f9 50%, #0284c7 50%)"></span>
-                                <span>Classic Slate</span>
-                            </span>
-                            <i data-lucide="check" class="w-3.5 h-3.5 t-accent-text theme-check hidden"></i>
-                        </button>
-                        <button onclick="setTheme('proton-purple')" class="theme-option w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium t-hover t-text-primary transition-colors" data-theme-id="proton-purple">
-                            <span class="flex items-center gap-2.5">
-                                <span class="w-4 h-4 rounded-full border border-white/20" style="background: linear-gradient(135deg, #16141c 50%, #6d4aff 50%)"></span>
-                                <span>Proton Purple</span>
-                            </span>
-                            <i data-lucide="check" class="w-3.5 h-3.5 t-accent-text theme-check hidden"></i>
-                        </button>
-                        <button onclick="setTheme('forest-emerald')" class="theme-option w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium t-hover t-text-primary transition-colors" data-theme-id="forest-emerald">
-                            <span class="flex items-center gap-2.5">
-                                <span class="w-4 h-4 rounded-full border border-white/20" style="background: linear-gradient(135deg, #091512 50%, #10b981 50%)"></span>
-                                <span>Forest Emerald</span>
-                            </span>
-                            <i data-lucide="check" class="w-3.5 h-3.5 t-accent-text theme-check hidden"></i>
-                        </button>
-                        <button onclick="setTheme('monokai')" class="theme-option w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium t-hover t-text-primary transition-colors" data-theme-id="monokai">
-                            <span class="flex items-center gap-2.5">
-                                <span class="w-4 h-4 rounded-full border border-white/20" style="background: linear-gradient(135deg, #272822 50%, #f92672 50%)"></span>
-                                <span>Monokai Pro</span>
-                            </span>
-                            <i data-lucide="check" class="w-3.5 h-3.5 t-accent-text theme-check hidden"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <button onclick="openProModal('plans')" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl t-accent-bg text-xs font-bold shadow-md transition-all">
-                    <i data-lucide="crown" class="w-3.5 h-3.5"></i>
-                    <span>Upgrade</span>
-                </button>
-            </div>
+        <header class="h-16 px-6 border-b t-border t-sidebar flex items-center justify-between">
+            <h1 id="header-title" class="text-base font-bold t-text-primary">AI Script Writer</h1>
+            <button onclick="openProModal('plans')" class="px-3.5 py-2 rounded-xl t-accent-bg text-xs font-bold">Upgrade</button>
         </header>
 
-        <!-- Main Workspace Area -->
-        <main class="flex-1 p-4 sm:p-8 max-w-7xl mx-auto w-full space-y-6">
+        <main class="flex-1 p-6 max-w-5xl mx-auto w-full">
+            <section id="panel-script" class="tool-panel space-y-4">
+                <textarea id="script-topic" placeholder="Enter topic..." class="w-full rounded-xl t-input border p-3 text-sm outline-none"></textarea>
+                <button onclick="generateScript()" class="px-4 py-2.5 rounded-xl t-accent-bg font-bold text-sm">Generate Script</button>
+                <div id="script-output" class="t-input border rounded-xl p-4 text-sm mt-4">Output will appear here...</div>
+            </section>
             
-            <!-- FREE TIER AD BANNER (Hidden for Lite & Pro) -->
-            <div id="free-tier-ad-container" class="rounded-2xl t-card border p-4 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
-                        <i data-lucide="megaphone" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Sponsored Ad</span>
-                            <span class="text-[10px] px-1.5 py-0.5 rounded t-input t-text-muted">AdSense Slot</span>
-                        </div>
-                        <p class="text-xs t-text-secondary mt-0.5">Upgrade to Lite (₹99) or Pro (₹299) or enter a secret access code to remove ads and unlock higher token limits!</p>
-                    </div>
-                </div>
-                <button onclick="openProModal('plans')" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs shrink-0 transition-all">
-                    Remove Ads
-                </button>
-            </div>
-
-            <!-- =================================================================
-                 TOOL 1: AI SCRIPT WRITER
-                 ================================================================= -->
-            <section id="panel-script" class="tool-panel space-y-6">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div class="lg:col-span-5 space-y-4">
-                        <div class="t-card border rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
-                            <h2 class="text-base font-bold t-text-primary flex items-center gap-2">
-                                <i data-lucide="clapperboard" class="w-4 h-4 t-accent-text"></i>
-                                <span>Script Generator Settings</span>
-                            </h2>
-
-                            <div>
-                                <label class="block text-xs font-semibold t-text-secondary mb-1">Platform / Format</label>
-                                <select id="script-platform" class="w-full rounded-xl t-input border px-3.5 py-2.5 text-sm outline-none">
-                                    <option value="YouTube Video (Long-form)">YouTube Video (Long-form)</option>
-                                    <option value="TikTok / Reels / Shorts (Short-form)">TikTok / Reels / Shorts (Short-form)</option>
-                                    <option value="Podcast Episode Intro">Podcast Episode Intro</option>
-                                    <option value="Commercial / Ad Spot (30s)">Commercial / Ad Spot (30s)</option>
-                                </select>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-semibold t-text-secondary mb-1">Topic or Hook</label>
-                                <textarea id="script-topic" rows="3" placeholder="e.g., Why the James Webb Space Telescope changed astronomy forever..." class="w-full rounded-xl t-input border p-3 text-sm outline-none resize-none"></textarea>
-                            </div>
-
-                            <div class="grid grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-xs font-semibold t-text-secondary mb-1">Tone</label>
-                                    <select id="script-tone" class="w-full rounded-xl t-input border px-3 py-2 text-xs outline-none">
-                                        <option value="Energetic & Hype">Energetic & Hype</option>
-                                        <option value="Cinematic & Dramatic">Cinematic & Dramatic</option>
-                                        <option value="Educational & Calm">Educational & Calm</option>
-                                        <option value="Humorous & Casual">Humorous & Casual</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold t-text-secondary mb-1">Include B-Roll Cues</label>
-                                    <select id="script-broll" class="w-full rounded-xl t-input border px-3 py-2 text-xs outline-none">
-                                        <option value="yes">Yes (Visual Directions)</option>
-                                        <option value="no">No (Dialogue Only)</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <button onclick="generateScript()" class="w-full py-3 rounded-2xl t-accent-bg font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition-all">
-                                <i data-lucide="sparkles" class="w-4 h-4"></i>
-                                <span>Generate Script</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-7">
-                        <div class="t-card border rounded-3xl p-5 sm:p-6 shadow-sm h-full flex flex-col">
-                            <div class="flex items-center justify-between pb-4 border-b t-border mb-4">
-                                <span class="text-xs font-bold uppercase tracking-wider t-text-muted">Generated Script Output</span>
-                                <div class="flex items-center gap-2">
-                                    <button onclick="copyOutput('script-output')" class="px-3 py-1.5 rounded-xl border t-border t-hover text-xs font-semibold flex items-center gap-1.5">
-                                        <i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Copy</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <div id="script-output" class="flex-1 t-input border rounded-2xl p-4 overflow-y-auto max-h-[500px] prose-ai text-sm">
-                                <p class="t-text-muted italic">Configure your settings on the left and click Generate Script to create your professional AI script...</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <section id="panel-essay" class="tool-panel space-y-4 hidden">
+                <textarea id="essay-prompt" placeholder="Enter essay prompt..." class="w-full rounded-xl t-input border p-3 text-sm outline-none"></textarea>
+                <button onclick="generateEssay()" class="px-4 py-2.5 rounded-xl t-accent-bg font-bold text-sm">Write Essay</button>
+                <div id="essay-output" class="t-input border rounded-xl p-4 text-sm mt-4">Output will appear here...</div>
             </section>
-
-            <!-- =================================================================
-                 TOOL 2: AI ESSAY WRITER
-                 ================================================================= -->
-            <section id="panel-essay" class="tool-panel space-y-6 hidden">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div class="lg:col-span-5 space-y-4">
-                        <div class="t-card border rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
-                            <h2 class="text-base font-bold t-text-primary flex items-center gap-2">
-                                <i data-lucide="graduation-cap" class="w-4 h-4 t-accent-text"></i>
-                                <span>Essay Writer Settings</span>
-                            </h2>
-
-                            <div>
-                                <label class="block text-xs font-semibold t-text-secondary mb-1">Essay Prompt / Title</label>
-                                <textarea id="essay-prompt" rows="3" placeholder="e.g., Analyze the impact of artificial intelligence on modern workforce automation..." class="w-full rounded-xl t-input border p-3 text-sm outline-none resize-none"></textarea>
-                            </div>
-
-                            <div class="grid grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-xs font-semibold t-text-secondary mb-1">Academic Level</label>
-                                    <select id="essay-level" class="w-full rounded-xl t-input border px-3 py-2 text-xs outline-none">
-                                        <option value="High School AP">High School AP</option>
-                                        <option value="Undergraduate University">Undergraduate University</option>
-                                        <option value="Master's / Graduate">Master's / Graduate</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold t-text-secondary mb-1">Target Length</label>
-                                    <select id="essay-length" class="w-full rounded-xl t-input border px-3 py-2 text-xs outline-none">
-                                        <option value="Standard (5 Paragraphs)">Standard (5 Paragraphs)</option>
-                                        <option value="Comprehensive (800 words)">Comprehensive (800 words)</option>
-                                        <option value="Deep Research (1200 words)">Deep Research (1200 words)</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-semibold t-text-secondary mb-1">Citation Style</label>
-                                <select id="essay-citation" class="w-full rounded-xl t-input border px-3.5 py-2.5 text-xs outline-none">
-                                    <option value="APA 7th Edition">APA 7th Edition</option>
-                                    <option value="MLA 9th Edition">MLA 9th Edition</option>
-                                    <option value="Chicago Manual of Style">Chicago Manual of Style</option>
-                                </select>
-                            </div>
-
-                            <button onclick="generateEssay()" class="w-full py-3 rounded-2xl t-accent-bg font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition-all">
-                                <i data-lucide="sparkles" class="w-4 h-4"></i>
-                                <span>Write Essay</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-7">
-                        <div class="t-card border rounded-3xl p-5 sm:p-6 shadow-sm h-full flex flex-col">
-                            <div class="flex items-center justify-between pb-4 border-b t-border mb-4">
-                                <span class="text-xs font-bold uppercase tracking-wider t-text-muted">Generated Essay Output</span>
-                                <button onclick="copyOutput('essay-output')" class="px-3 py-1.5 rounded-xl border t-border t-hover text-xs font-semibold flex items-center gap-1.5">
-                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Copy</span>
-                                </button>
-                            </div>
-                            <div id="essay-output" class="flex-1 t-input border rounded-2xl p-4 overflow-y-auto max-h-[500px] prose-ai text-sm">
-                                <p class="t-text-muted italic">Configure essay parameters and click Write Essay...</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- =================================================================
-                 TOOL 3: AI ESSAY CHECKER & GRADER
-                 ================================================================ =-->
-            <section id="panel-checker" class="tool-panel space-y-6 hidden">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div class="lg:col-span-5 space-y-4">
-                        <div class="t-card border rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
-                            <h2 class="text-base font-bold t-text-primary flex items-center gap-2">
-                                <i data-lucide="scan-search" class="w-4 h-4 t-accent-text"></i>
-                                <span>Essay Scanner & Grader</span>
-                            </h2>
-
-                            <div>
-                                <div class="flex items-center justify-between mb-1">
-                                    <label class="block text-xs font-semibold t-text-secondary">Paste Your Essay</label>
-                                    <button onclick="loadSampleEssay()" class="text-[11px] t-accent-text hover:underline font-semibold">Load Sample</button>
-                                </div>
-                                <textarea id="checker-input" rows="8" placeholder="Paste your essay here for AI detection, grading, grammar analysis, and feedback..." class="w-full rounded-xl t-input border p-3 text-sm outline-none resize-none font-mono"></textarea>
-                            </div>
-
-                            <button onclick="runEssayChecker()" class="w-full py-3 rounded-2xl t-accent-bg font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition-all">
-                                <i data-lucide="sparkles" class="w-4 h-4"></i>
-                                <span>Analyze & Grade Essay</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-7">
-                        <div class="t-card border rounded-3xl p-5 sm:p-6 shadow-sm h-full flex flex-col">
-                            <div class="flex items-center justify-between pb-4 border-b t-border mb-4">
-                                <span class="text-xs font-bold uppercase tracking-wider t-text-muted">Grading & Inspection Report</span>
-                                <button onclick="copyOutput('checker-output')" class="px-3 py-1.5 rounded-xl border t-border t-hover text-xs font-semibold flex items-center gap-1.5">
-                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Copy Report</span>
-                                </button>
-                            </div>
-                            <div id="checker-output" class="flex-1 t-input border rounded-2xl p-4 overflow-y-auto max-h-[500px] prose-ai text-sm">
-                                <p class="t-text-muted italic">Paste your essay on the left and click Analyze & Grade Essay...</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- =================================================================
-                 TOOL 4: AI IMAGE STUDIO
-                 ================================================================= -->
-            <section id="panel-image" class="tool-panel space-y-6 hidden">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div class="lg:col-span-5 space-y-4">
-                        <div class="t-card border rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
-                            <h2 class="text-base font-bold t-text-primary flex items-center gap-2">
-                                <i data-lucide="image-plus" class="w-4 h-4 t-accent-text"></i>
-                                <span>Image Generation Prompt</span>
-                            </h2>
-
-                            <div>
-                                <label class="block text-xs font-semibold t-text-secondary mb-1">Describe Image</label>
-                                <textarea id="image-prompt" rows="3" placeholder="e.g., A cyberpunk neon-lit alleyway in Tokyo during rain, cinematic lighting, 8k resolution..." class="w-full rounded-xl t-input border p-3 text-sm outline-none resize-none"></textarea>
-                            </div>
-
-                            <div class="grid grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-xs font-semibold t-text-secondary mb-1">Art Style</label>
-                                    <select id="image-style" class="w-full rounded-xl t-input border px-3 py-2 text-xs outline-none">
-                                        <option value="Photorealistic">Photorealistic</option>
-                                        <option value="Cyberpunk / Sci-Fi">Cyberpunk / Sci-Fi</option>
-                                        <option value="Anime / Manga">Anime / Manga</option>
-                                        <option value="Oil Painting">Oil Painting</option>
-                                        <option value="Minimalist Vector">Minimalist Vector</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold t-text-secondary mb-1">Aspect Ratio</label>
-                                    <select id="image-ratio" class="w-full rounded-xl t-input border px-3 py-2 text-xs outline-none">
-                                        <option value="1:1 Square">1:1 Square</option>
-                                        <option value="16:9 Landscape">16:9 Landscape</option>
-                                        <option value="9:16 Portrait">9:16 Portrait</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <button onclick="generateImage()" class="w-full py-3 rounded-2xl t-accent-bg font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition-all">
-                                <i data-lucide="sparkles" class="w-4 h-4"></i>
-                                <span>Generate AI Image</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-7">
-                        <div class="t-card border rounded-3xl p-5 sm:p-6 shadow-sm h-full flex flex-col items-center justify-center">
-                            <div id="image-output-container" class="w-full flex-1 flex items-center justify-center min-h-[350px] t-input border rounded-2xl p-4 overflow-hidden relative">
-                                <p class="t-text-muted italic text-center text-sm">Enter a prompt and click Generate AI Image...</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- =================================================================
-                 TOOL 5: AI OMNI ASSISTANT
-                 ================================================================= -->
-            <section id="panel-assistant" class="tool-panel space-y-6 hidden">
-                <div class="t-card border rounded-3xl p-5 sm:p-6 shadow-sm h-[600px] flex flex-col">
-                    <div class="flex items-center justify-between pb-4 border-b t-border mb-4">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-xl t-accent-bg flex items-center justify-center">
-                                <i data-lucide="bot" class="w-4 h-4 text-white"></i>
-                            </div>
-                            <div>
-                                <h2 class="text-sm font-bold t-text-primary">NexusAI General Assistant</h2>
-                                <p class="text-[10px] t-text-muted">Ask anything, brainstorm ideas, or debug code</p>
-                            </div>
-                        </div>
-                        <button onclick="clearChat()" class="px-3 py-1.5 rounded-xl border t-border t-hover text-xs font-semibold">Clear Chat</button>
-                    </div>
-
-                    <div id="chat-messages" class="flex-1 t-input border rounded-2xl p-4 overflow-y-auto space-y-4 text-sm">
-                        <div class="flex gap-3">
-                            <div class="w-7 h-7 rounded-lg t-accent-bg flex items-center justify-center shrink-0">AI</div>
-                            <div class="t-card border rounded-2xl p-3.5 max-w-[85%] prose-ai">
-                                Hello! I'm your NexusAI Assistant. How can I help you today?
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="mt-4 flex gap-2">
-                        <input type="text" id="chat-input" onkeydown="if(event.key==='Enter')sendChatMessage()" placeholder="Type your message or prompt here..." class="flex-1 rounded-xl t-input border px-4 py-3 text-sm outline-none">
-                        <button onclick="sendChatMessage()" class="px-5 py-3 rounded-xl t-accent-bg font-bold text-sm shadow-md flex items-center justify-center gap-2">
-                            <i data-lucide="send" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- =================================================================
-                 TOOL 6: AI TEACHER TOOLKIT
-                 ================================================================= -->
-            <section id="panel-teacher" class="tool-panel space-y-6 hidden">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div class="lg:col-span-5 space-y-4">
-                        <div class="t-card border rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
-                            <h2 class="text-base font-bold t-text-primary flex items-center gap-2">
-                                <i data-lucide="school" class="w-4 h-4 t-accent-text"></i>
-                                <span>Teacher Lesson Plan Generator</span>
-                            </h2>
-
-                            <div>
-                                <label class="block text-xs font-semibold t-text-secondary mb-1">Subject / Topic</label>
-                                <input type="text" id="teacher-topic" placeholder="e.g., Photosynthesis, World War II..." class="w-full rounded-xl t-input border px-3.5 py-2.5 text-sm outline-none">
-                            </div>
-
-                            <div class="grid grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-xs font-semibold t-text-secondary mb-1">Grade Level</label>
-                                    <select id="teacher-grade" class="w-full rounded-xl t-input border px-3 py-2 text-xs outline-none">
-                                        <option value="Elementary School (Grades 1-5)">Elementary</option>
-                                        <option value="Middle School (Grades 6-8)">Middle School</option>
-                                        <option value="High School (Grades 9-12)">High School</option>
-                                        <option value="College / University">College</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold t-text-secondary mb-1">Output Type</label>
-                                    <select id="teacher-type" class="w-full rounded-xl t-input border px-3 py-2 text-xs outline-none">
-                                        <option value="Full Lesson Plan">Full Lesson Plan</option>
-                                        <option value="Quiz / Assessment (10 Qs)">Quiz (10 Qs)</option>
-                                        <option value="Homework Assignment">Homework Assignment</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <button onclick="generateTeacherContent()" class="w-full py-3 rounded-2xl t-accent-bg font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition-all">
-                                <i data-lucide="sparkles" class="w-4 h-4"></i>
-                                <span>Generate Teaching Material</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-7">
-                        <div class="t-card border rounded-3xl p-5 sm:p-6 shadow-sm h-full flex flex-col">
-                            <div class="flex items-center justify-between pb-4 border-b t-border mb-4">
-                                <span class="text-xs font-bold uppercase tracking-wider t-text-muted">Generated Material Output</span>
-                                <button onclick="copyOutput('teacher-output')" class="px-3 py-1.5 rounded-xl border t-border t-hover text-xs font-semibold flex items-center gap-1.5">
-                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Copy</span>
-                                </button>
-                            </div>
-                            <div id="teacher-output" class="flex-1 t-input border rounded-2xl p-4 overflow-y-auto max-h-[500px] prose-ai text-sm">
-                                <p class="t-text-muted italic">Configure parameters on the left and click Generate Teaching Material...</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
         </main>
     </div>
 
-    <!-- =========================================================================
-         JAVASCRIPT LOGIC
-         ========================================================================= -->
+    <!-- SCRIPT LOGIC -->
     <script>
-        // --- State Management ---
         let currentUser = JSON.parse(localStorage.getItem('nexus_user')) || null;
-        let currentTheme = localStorage.getItem('nexus_theme') || 'proton-purple';
 
-        // --- Init on Load ---
         document.addEventListener('DOMContentLoaded', () => {
-            setTheme(currentTheme);
-            updateUserUI();
             lucide.createIcons();
-        });
-
-        // --- Toast Notification ---
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold flex items-center gap-2 text-white border transition-all animate-bounce`;
-            if (type === 'success') {
-                toast.style.background = '#10b981';
-                toast.style.borderColor = '#059669';
-            } else if (type === 'error') {
-                toast.style.background = '#f43f5e';
-                toast.style.borderColor = '#e11d48';
-            } else {
-                toast.style.background = '#6d4aff';
-                toast.style.borderColor = '#7c5cff';
-            }
-            toast.innerHTML = `<i data-lucide="bell" class="w-4 h-4"></i><span>${message}</span>`;
-            container.appendChild(toast);
-            lucide.createIcons();
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                setTimeout(() => toast.remove(), 300);
-            }, 3500);
-        }
-
-        // --- Theme Management ---
-        function setTheme(themeName) {
-            currentTheme = themeName;
-            localStorage.setItem('nexus_theme', themeName);
-            document.documentElement.setAttribute('data-theme', themeName);
-            
-            const names = {
-                'proton-purple': 'Proton Purple',
-                'snow': 'Snow Light',
-                'classic-slate': 'Classic Slate',
-                'carbon': 'Carbon Dark',
-                'forest-emerald': 'Forest Emerald',
-                'monokai': 'Monokai Pro'
-            };
-            document.getElementById('current-theme-name').innerText = names[themeName] || themeName;
-
-            // Update theme checkmarks
-            document.querySelectorAll('.theme-option').forEach(el => {
-                const check = el.querySelector('.theme-check');
-                if (el.getAttribute('data-theme-id') === themeName) {
-                    check.classList.remove('hidden');
-                } else {
-                    check.classList.add('hidden');
-                }
-            });
-
-            // Update quick mode icon
-            const isLight = (themeName === 'snow' || themeName === 'classic-slate');
-            const quickIcon = document.getElementById('quick-mode-icon');
-            quickIcon.setAttribute('data-lucide', isLight ? 'moon' : 'sun');
-            lucide.createIcons();
-        }
-
-        function toggleThemeMenu() {
-            const menu = document.getElementById('theme-dropdown');
-            menu.classList.toggle('hidden');
-        }
-
-        function toggleQuickLightDark() {
-            if (currentTheme === 'snow') {
-                setTheme('carbon');
-            } else {
-                setTheme('snow');
-            }
-        }
-
-        // --- Authentication & Account System ---
-        function checkAuthOrGate() {
             if (!currentUser) {
                 document.getElementById('auth-gate').classList.remove('hidden');
-                return false;
             }
-            return true;
+        });
+
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const t = document.createElement('div');
+            t.className = 'px-4 py-2 rounded-xl bg-[#6d4aff] text-white text-xs font-bold shadow-lg';
+            t.innerText = msg;
+            container.appendChild(t);
+            setTimeout(() => t.remove(), 3000);
+        }
+
+        function autoSignIn(name, email) {
+            currentUser = { name, email, tier: 'free' };
+            localStorage.setItem('nexus_user', JSON.stringify(currentUser));
+            document.getElementById('auth-gate').classList.add('hidden');
+            showToast(`Signed in as ${name}!`);
+        }
+
+        function handleGmailSignIn(e) {
+            e.preventDefault();
+            const email = document.getElementById('auth-gmail-email').value.trim();
+            if(email.endsWith('@gmail.com')) {
+                autoSignIn(email.split('@')[0], email);
+            } else {
+                showToast('Please enter a valid @gmail.com address');
+            }
         }
 
         function hideAuthGate() {
             document.getElementById('auth-gate').classList.add('hidden');
         }
 
-        function autoSignIn(name, email) {
-            currentUser = {
-                name: name,
-                email: email,
-                tier: 'free', // 'free', 'lite', 'pro'
-                tokens: { script: 1, essay: 1, checker: 1, image: 1, assistant: 1, teacher: 1 }
-            };
-            localStorage.setItem('nexus_user', JSON.stringify(currentUser));
-            hideAuthGate();
-            updateUserUI();
-            showToast(`Signed in successfully as ${name}!`, 'success');
-        }
-
-        function handleGmailSignIn(event) {
-            event.preventDefault();
-            const email = document.getElementById('auth-gmail-email').value.trim();
-            if (!email.endsWith('@gmail.com')) {
-                showToast('Please enter a valid @gmail.com address', 'error');
-                return;
-            }
-            const name = email.split('@')[0];
-            autoSignIn(name.charAt(0).toUpperCase() + name.slice(1), email);
-        }
-
-        function signOutUser() {
-            currentUser = null;
-            localStorage.removeItem('nexus_user');
-            updateUserUI();
-            showToast('Signed out successfully');
-        }
-
-        function updateUserUI() {
-            const avatarCircle = document.getElementById('user-avatar-circle');
-            const displayName = document.getElementById('user-display-name');
-            const displayEmail = document.getElementById('user-display-email');
-            const tierLabel = document.getElementById('sidebar-tier-label');
-            const creditsText = document.getElementById('sidebar-credits-text');
-            const planSubtext = document.getElementById('sidebar-plan-subtext');
-            const upgradeBtn = document.getElementById('sidebar-upgrade-btn');
-            const adContainer = document.getElementById('free-tier-ad-container');
-
-            if (currentUser) {
-                displayName.innerText = currentUser.name;
-                displayEmail.innerText = currentUser.email;
-                avatarCircle.innerText = currentUser.name.charAt(0).toUpperCase();
-
-                if (currentUser.tier === 'pro') {
-                    tierLabel.innerText = 'Pro Plan (₹299)';
-                    creditsText.innerText = 'Unlimited (∞)';
-                    planSubtext.innerText = '100% Ad-Free • Unlimited Tokens';
-                    upgradeBtn.innerText = 'Pro Active 🎉';
-                    upgradeBtn.disabled = true;
-                    adContainer.classList.add('hidden');
-                } else if (currentUser.tier === 'lite') {
-                    tierLabel.innerText = 'Lite Plan (₹99)';
-                    creditsText.innerText = '5 / tool';
-                    planSubtext.innerText = '100% Ad-Free • 5 Tokens/day';
-                    upgradeBtn.innerText = 'Lite Active 🎉';
-                    upgradeBtn.disabled = true;
-                    adContainer.classList.add('hidden');
-                } else {
-                    tierLabel.innerText = 'Free Plan (₹0)';
-                    creditsText.innerText = '1 / tool';
-                    planSubtext.innerText = '1 token per tool • With ads';
-                    upgradeBtn.innerText = 'Upgrade Plan';
-                    upgradeBtn.disabled = false;
-                    adContainer.classList.remove('hidden');
-                }
-            } else {
-                displayName.innerText = 'Guest User';
-                displayEmail.innerText = 'Not signed in';
-                avatarCircle.innerText = 'G';
-                tierLabel.innerText = 'Free Plan (₹0)';
-                creditsText.innerText = '1 / tool';
-                planSubtext.innerText = 'Sign in required to generate';
-                upgradeBtn.innerText = 'Upgrade Plan';
-                upgradeBtn.disabled = false;
-                adContainer.classList.remove('hidden');
-            }
-
-            // Update token badge counters
-            ['script', 'essay', 'checker', 'image', 'assistant', 'teacher'].forEach(tool => {
-                const badge = document.getElementById(`badge-token-${tool}`);
-                if (badge) {
-                    if (currentUser && currentUser.tier === 'pro') {
-                        badge.innerText = '∞';
-                    } else if (currentUser && currentUser.tier === 'lite') {
-                        badge.innerText = currentUser.tokens?.[tool] ?? 5;
-                    } else {
-                        badge.innerText = currentUser ? (currentUser.tokens?.[tool] ?? 1) : '1';
-                    }
-                }
-            });
-        }
-
-        // --- Pro Modal & Checkout / Redeem System ---
         function openProModal(tab = 'plans') {
             document.getElementById('pro-modal').classList.remove('hidden');
             switchModalTab(tab);
@@ -1170,295 +356,65 @@
         }
 
         function switchModalTab(tab) {
-            const plansSec = document.getElementById('modal-plans-section');
-            const redeemSec = document.getElementById('modal-redeem-section');
-            const previewSec = document.getElementById('modal-checkout-preview');
+            document.getElementById('modal-plans-section').classList.add('hidden');
+            document.getElementById('modal-redeem-section').classList.add('hidden');
+            document.getElementById('modal-checkout-preview').classList.add('hidden');
 
-            plansSec.classList.add('hidden');
-            redeemSec.classList.add('hidden');
-            previewSec.classList.add('hidden');
-
-            if (tab === 'plans') plansSec.classList.remove('hidden');
-            if (tab === 'redeem') redeemSec.classList.remove('hidden');
-            if (tab === 'preview') previewSec.classList.remove('hidden');
+            if(tab === 'plans') document.getElementById('modal-plans-section').classList.remove('hidden');
+            if(tab === 'redeem') document.getElementById('modal-redeem-section').classList.remove('hidden');
+            if(tab === 'preview') document.getElementById('modal-checkout-preview').classList.remove('hidden');
         }
 
-        function simulateCheckout(planName, price) {
-            document.getElementById('preview-plan-name').innerText = planName;
+        function simulateCheckout(plan, price) {
+            document.getElementById('preview-plan-name').innerText = plan;
             document.getElementById('preview-plan-price').innerText = `₹${price}`;
             switchModalTab('preview');
         }
 
         function processRedeemCode() {
             const code = document.getElementById('redeem-code-input').value.trim();
-            if (!currentUser) {
+            if(!currentUser) {
                 closeProModal();
-                checkAuthOrGate();
+                document.getElementById('auth-gate').classList.remove('hidden');
                 return;
             }
-
-            if (code === 'LiteAI') {
+            if(code === 'LiteVIP') {
                 currentUser.tier = 'lite';
-                currentUser.tokens = { script: 5, essay: 5, checker: 5, image: 5, assistant: 5, teacher: 5 };
                 localStorage.setItem('nexus_user', JSON.stringify(currentUser));
-                updateUserUI();
                 closeProModal();
-                showToast('Success! Lite Plan (₹99) activated via secret code.', 'success');
-            } else if (code === 'ProDev') {
+                showToast('Lite Plan (LiteVIP) Activated!');
+            } else if(code === 'ProDev') {
                 currentUser.tier = 'pro';
-                currentUser.tokens = { script: 999, essay: 999, checker: 999, image: 999, assistant: 999, teacher: 999 };
                 localStorage.setItem('nexus_user', JSON.stringify(currentUser));
-                updateUserUI();
                 closeProModal();
-                showToast('Success! Pro Plan (₹299) activated via secret code.', 'success');
+                showToast('Pro Plan (ProDev) Activated!');
             } else {
-                showToast('Invalid access code. Please try again.', 'error');
+                showToast('Invalid access code.');
             }
         }
 
-        // --- Navigation Switcher ---
-        function switchTab(toolId) {
+        function switchTab(tool) {
             document.querySelectorAll('.tool-panel').forEach(p => p.classList.add('hidden'));
-            document.getElementById(`panel-${toolId}`).classList.remove('hidden');
-
-            document.querySelectorAll('.nav-btn').forEach(b => {
-                b.classList.remove('t-accent-soft', 'border');
-                b.classList.add('t-text-secondary', 'border-transparent');
-            });
-            const activeBtn = document.getElementById(`nav-${toolId}`);
-            activeBtn.classList.add('t-accent-soft', 'border');
-            activeBtn.classList.remove('t-text-secondary', 'border-transparent');
-
-            const titles = {
-                script: 'AI Script Writer',
-                essay: 'AI Essay Writer',
-                checker: 'AI Essay Checker & Grader',
-                image: 'AI Image Studio',
-                assistant: 'AI Omni Assistant',
-                teacher: 'AI Teacher Toolkit'
-            };
-            document.getElementById('header-title').innerText = titles[toolId] || 'Studio';
-
-            if (window.innerWidth < 768) {
-                document.getElementById('sidebar').classList.add('-translate-x-full');
-                document.getElementById('mobile-overlay').classList.add('hidden');
-            }
-        }
-
-        function toggleMobileSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('mobile-overlay');
-            sidebar.classList.toggle('-translate-x-full');
-            overlay.classList.toggle('hidden');
-        }
-
-        function copyOutput(elementId) {
-            const text = document.getElementById(elementId).innerText;
-            navigator.clipboard.writeText(text);
-            showToast('Copied output to clipboard!', 'success');
-        }
-
-        // --- AI Tool Generators ---
-        function checkTokenAndConsume(toolName) {
-            if (!currentUser) {
-                checkAuthOrGate();
-                return false;
-            }
-            if (currentUser.tier === 'pro') return true;
-
-            const limit = currentUser.tier === 'lite' ? 5 : 1;
-            if (currentUser.tokens[toolName] <= 0) {
-                showToast(`You have reached your daily token limit for this tool. Upgrade or redeem a code for more!`, 'error');
-                openProModal('plans');
-                return false;
-            }
-            currentUser.tokens[toolName]--;
-            localStorage.setItem('nexus_user', JSON.stringify(currentUser));
-            updateUserUI();
-            return true;
+            document.getElementById(`panel-${tool}`).classList.remove('hidden');
+            document.getElementById('header-title').innerText = tool === 'script' ? 'AI Script Writer' : 'AI Essay Writer';
         }
 
         function generateScript() {
-            if (!checkTokenAndConsume('script')) return;
-            const platform = document.getElementById('script-platform').value;
-            const topic = document.getElementById('script-topic').value.trim() || 'The Future of Quantum Computing';
-            const tone = document.getElementById('script-tone').value;
-            const broll = document.getElementById('script-broll').value;
-
-            const output = document.getElementById('script-output');
-            output.innerHTML = `<p class="t-text-muted animate-pulse">Generating your professional ${platform} script...</p>`;
-
+            if(!currentUser) { document.getElementById('auth-gate').classList.remove('hidden'); return; }
+            document.getElementById('script-output').innerText = "Generating script...";
             setTimeout(() => {
-                let markdown = `## 🎬 AI Script: ${topic}\n\n`;
-                markdown += `* **Platform:** ${platform}\n`;
-                markdown += * **Tone:** ${tone}\n\n`;
-                markdown += `### [00:00 - 00:15] Hook & Introduction\n`;
-                if (broll === 'yes') markdown += `> **[B-ROLL CUE]:** Cinematic close-up shot with dynamic neon lighting and fast zoom.\n\n`;
-                markdown += `**Host:** "What if I told you everything you know about ${topic} is about to change? In the next few minutes, we're breaking down the exact blueprint..."\n\n`;
-                markdown += `### [00:15 - 02:00] Core Body & Insights\n`;
-                if (broll === 'yes') markdown += `> **[B-ROLL CUE]:** Split-screen montage showing graphs, archival footage, and clean typography.\n\n`;
-                markdown += `**Host:** "When experts first looked at this, they underestimated the exponential growth curve. Here is why this matters to you right now..."\n\n`;
-                markdown += `### [02:00 - 02:30] Call to Action & Outro\n`;
-                markdown += `**Host:** "Drop a comment below with your thoughts, hit subscribe, and let's dive deeper in the next video!"`;
-
-                output.innerHTML = marked.parse(markdown);
-                showToast('Script generated successfully!', 'success');
-            }, 800);
+                document.getElementById('script-output').innerText = "Generated AI Script: Successful output result based on your prompt.";
+                showToast('Script generated!');
+            }, 600);
         }
 
         function generateEssay() {
-            if (!checkTokenAndConsume('essay')) return;
-            const prompt = document.getElementById('essay-prompt').value.trim() || 'The Evolution of Artificial Intelligence in Modern Society';
-            const level = document.getElementById('essay-level').value;
-            const length = document.getElementById('essay-length').value;
-            const citation = document.getElementById('essay-citation').value;
-
-            const output = document.getElementById('essay-output');
-            output.innerHTML = `<p class="t-text-muted animate-pulse">Drafting academic essay (${level}, ${citation})...</p>`;
-
+            if(!currentUser) { document.getElementById('auth-gate').classList.remove('hidden'); return; }
+            document.getElementById('essay-output').innerText = "Writing essay...";
             setTimeout(() => {
-                let markdown = `## 🎓 ${prompt}\n\n`;
-                markdown += `* **Academic Level:** ${level} | **Length:** ${length} | **Citations:** ${citation}\n\n`;
-                markdown += `### Abstract\n`;
-                markdown += `This paper explores the multifaceted implications of ${prompt}. Through rigorous examination of contemporary literature and empirical data, this study highlights key paradigm shifts and future trajectories.\n\n`;
-                markdown += `### 1. Introduction\n`;
-                markdown += `The rapid acceleration of technological frameworks has fundamentally transformed our approach to complex systems. As noted in recent scholarly discourse, understanding these dynamics is essential for sustainable progress.\n\n`;
-                markdown += `### 2. Critical Analysis\n`;
-                markdown += `Examining the core tenets reveals significant correlations between foundational theory and practical application. Critics argue that systemic bottlenecks require innovative mitigation strategies.\n\n`;
-                markdown += `### 3. Conclusion\n`;
-                markdown += `In conclusion, ${prompt} remains a pivotal domain for ongoing academic inquiry and professional development.\n\n`;
-                markdown += `### References\n`;
-                markdown += `* Smith, J. (2025). *Advanced Methodologies in Modern Research*. Academic Press.\n`;
-                markdown += `* Doe, A. & Vance, L. (2024). *Digital Transformation & Societal Impact*. Journal of Global Studies.`;
-
-                output.innerHTML = marked.parse(markdown);
-                showToast('Essay written successfully!', 'success');
-            }, 800);
-        }
-
-        function loadSampleEssay() {
-            document.getElementById('checker-input').value = `Artificial intelligence has rapidly integrated into modern educational systems, prompting significant debate among educators and policymakers. While proponents argue that personalized AI tutors enhance learning efficiency and student engagement, critics express valid concerns regarding academic integrity, cognitive dependency, and potential biases embedded within algorithmic models. Furthermore, the proliferation of automated essay generators complicates traditional evaluation metrics, forcing institutions to rethink how writing proficiency is assessed. Ultimately, balancing technological innovation with rigorous critical thinking is paramount to fostering an ethical and effective educational environment.`;
-            showToast('Sample essay loaded');
-        }
-
-        function runEssayChecker() {
-            if (!checkTokenAndConsume('checker')) return;
-            const text = document.getElementById('checker-input').value.trim();
-            if (!text) {
-                showToast('Please paste an essay first!', 'error');
-                return;
-            }
-
-            const output = document.getElementById('checker-output');
-            output.innerHTML = `<p class="t-text-muted animate-pulse">Running AI detector, grammar scan, and grading algorithms...</p>`;
-
-            setTimeout(() => {
-                let markdown = `## 📊 Essay Inspection & Grading Report\n\n`;
-                markdown += `* **AI Detection Probability:** <span style="color:#10b981; font-weight:bold;">12% (Human Written / Low AI Risk)</span>\n`;
-                markdown += `* **Grammar & Mechanics Score:** <span style="color:#3b82f6; font-weight:bold;">96 / 100</span>\n`;
-                markdown += `* **Clarity & Academic Flow:** <span style="color:#a78bfa; font-weight:bold;">92 / 100</span>\n`;
-                markdown += `* **Overall Grade:** <strong style="font-size:1.1rem; color:#10b981;">A (Excellent)</strong>\n\n`;
-                markdown += `### 🔍 Detailed Feedback & Suggestions\n`;
-                markdown += `* **Strengths:** Strong thesis statement, sophisticated vocabulary, and smooth transitional phrases.\n`;
-                markdown += `* **Areas for Improvement:** Consider adding a concrete empirical case study in paragraph 2 to further substantiate your claims.\n\n`;
-                markdown += `### ✨ Polished Rewrite Sample\n`;
-                markdown += `> "The rapid integration of artificial intelligence into contemporary educational paradigms has catalyzed rigorous discourse among scholars and institutional leaders. While advocates emphasize how adaptive AI tutors optimize cognitive acquisition, detractors raise critical concerns regarding academic accountability..."`;
-
-                output.innerHTML = marked.parse(markdown);
-                showToast('Essay inspection complete!', 'success');
-            }, 800);
-        }
-
-        function generateImage() {
-            if (!checkTokenAndConsume('image')) return;
-            const prompt = document.getElementById('image-prompt').value.trim() || 'Cyberpunk Tokyo Alleyway';
-            const style = document.getElementById('image-style').value;
-            const ratio = document.getElementById('image-ratio').value;
-
-            const container = document.getElementById('image-output-container');
-            container.innerHTML = `<p class="t-text-muted animate-pulse">Rendering AI image (${style})...</p>`;
-
-            setTimeout(() => {
-                container.innerHTML = `
-                    <div class="relative group w-full h-full flex items-center justify-center">
-                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="${prompt}" class="rounded-xl object-cover max-h-[350px] shadow-lg border t-border">
-                        <div class="absolute bottom-3 left-3 bg-black/70 backdrop-blur-md px-3 py-1.5 rounded-xl text-xs text-white max-w-[80%] truncate">
-                            <strong>Prompt:</strong> ${prompt} (${style})
-                        </div>
-                    </div>
-                `;
-                showToast('AI Image generated successfully!', 'success');
-            }, 900);
-        }
-
-        // --- Chat / Assistant ---
-        let chatHistory = [];
-        function sendChatMessage() {
-            if (!checkTokenAndConsume('assistant')) return;
-            const input = document.getElementById('chat-input');
-            const text = input.value.trim();
-            if (!text) return;
-
-            const messagesContainer = document.getElementById('chat-messages');
-            messagesContainer.innerHTML += `
-                <div class="flex gap-3 justify-end">
-                    <div class="t-card border rounded-2xl p-3.5 max-w-[85%] prose-ai t-text-primary">${text}</div>
-                    <div class="w-7 h-7 rounded-lg bg-sky-500 flex items-center justify-center shrink-0 text-white font-bold text-xs">U</div>
-                </div>
-            `;
-            input.value = '';
-            messagesContainer.scrollTop = messagesContainer.scrollHeight;
-
-            setTimeout(() => {
-                let reply = `That is a fascinating question regarding "${text}". Here is a concise breakdown: based on current data and AI analysis, structuring your approach efficiently yields the highest quality results. Let me know if you want me to expand further!`;
-                messagesContainer.innerHTML += `
-                    <div class="flex gap-3">
-                        <div class="w-7 h-7 rounded-lg t-accent-bg flex items-center justify-center shrink-0 text-white font-bold text-xs">AI</div>
-                        <div class="t-card border rounded-2xl p-3.5 max-w-[85%] prose-ai">${marked.parse(reply)}</div>
-                    </div>
-                `;
-                messagesContainer.scrollTop = messagesContainer.scrollHeight;
-            }, 700);
-        }
-
-        function clearChat() {
-            document.getElementById('chat-messages').innerHTML = `
-                <div class="flex gap-3">
-                    <div class="w-7 h-7 rounded-lg t-accent-bg flex items-center justify-center shrink-0">AI</div>
-                    <div class="t-card border rounded-2xl p-3.5 max-w-[85%] prose-ai">
-                        Chat cleared. How can I help you today?
-                    </div>
-                </div>
-            `;
-        }
-
-        // --- Teacher Toolkit ---
-        function generateTeacherContent() {
-            if (!checkTokenAndConsume('teacher')) return;
-            const topic = document.getElementById('teacher-topic').value.trim() || 'Photosynthesis';
-            const grade = document.getElementById('teacher-grade').value;
-            const type = document.getElementById('teacher-type').value;
-
-            const output = document.getElementById('teacher-output');
-            output.innerHTML = `<p class="t-text-muted animate-pulse">Generating ${type} for ${grade}...</p>`;
-
-            setTimeout(() => {
-                let markdown = `## 🍎 Teaching Material: ${topic}\n\n`;
-                markdown += `* **Target Grade:** ${grade} | **Format:** ${type}\n\n`;
-                markdown += `### Learning Objectives\n`;
-                markdown += `* Students will be able to explain the core mechanisms of ${topic}.\n`;
-                markdown += `* Students will complete interactive guided questions.\n\n`;
-                markdown += `### Lesson Overview & Outline\n`;
-                markdown += `1. **Introduction (10 mins):** Hook students with a real-world demonstration or thought-provoking question.\n`;
-                markdown += `2. **Core Instruction (20 mins):** Break down key vocabulary and conceptual frameworks.\n`;
-                markdown += `3. **Guided Practice (15 mins):** Small group collaboration and worksheet review.\n\n`;
-                markdown += `### Assessment / Quiz Questions\n`;
-                markdown += `1. What is the primary function of ${topic}?\n`;
-                markdown += `2. Describe how scientists measure this phenomenon.\n`;
-
-                output.innerHTML = marked.parse(markdown);
-                showToast('Teaching material generated successfully!', 'success');
-            }, 800);
+                document.getElementById('essay-output').innerText = "Generated Essay: Well structured academic response.";
+                showToast('Essay written!');
+            }, 600);
         }
     </script>
 </body>
